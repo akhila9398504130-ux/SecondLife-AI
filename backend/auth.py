@@ -3,7 +3,8 @@ import os
 from datetime import datetime, timedelta, timezone
 
 from pwdlib import PasswordHash
-from jose import jwt, JWTError
+import jwt
+from jwt import InvalidTokenError
 
 # Password hashing
 password_hash = PasswordHash.recommended()
