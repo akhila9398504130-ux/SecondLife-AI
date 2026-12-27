@@ -1,0 +1,404 @@
+
+/* ==============================
+   SCANNER SECTION
+================================ */
+
+.scanner-section {
+  padding: 90px 8%;
+  background: #f5faf6;
+  text-align: center;
+}
+
+.scanner-heading {
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.scanner-heading span {
+  color: #16834a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.scanner-heading h2 {
+  font-size: 36px;
+  color: #183b2a;
+  margin: 15px 0;
+}
+
+.scanner-heading p {
+  color: #64756a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   SCANNER BOX
+================================ */
+
+.scanner-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* ==============================
+   IMAGE UPLOAD
+================================ */
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border: 2px dashed #9bc9a9;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 30px;
+  transition: 0.3s;
+}
+
+.upload-area:hover {
+  background: #f4fbf5;
+  border-color: #16834a;
+}
+
+.upload-icon {
+  color: #16834a;
+  background: #e5f5e9;
+  padding: 20px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.upload-area h3 {
+  color: #183b2a;
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.upload-area p {
+  color: #718078;
+  margin-bottom: 20px;
+}
+
+.upload-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #16834a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.upload-area small {
+  margin-top: 18px;
+  color: #8a978e;
+}
+
+/* ==============================
+   IMAGE PREVIEW
+================================ */
+
+.preview-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.preview-area img {
+  width: 100%;
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.preview-area h3 {
+  color: #183b2a;
+  word-break: break-word;
+}
+
+.preview-area p {
+  color: #16834a;
+}
+
+.remove-image {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: #fff0f0;
+  color: #c0392b;
+  border: none;
+  border-radius: 50%;
+  padding: 9px;
+  cursor: pointer;
+}
+
+/* ==============================
+   ANALYZE BUTTON
+================================ */
+
+.scan-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #16834a;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 25px;
+  margin: 20px auto 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.scan-button:hover {
+  background: #116638;
+}
+
+.scan-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ==============================
+   LOADING ANIMATION
+================================ */
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==============================
+   ERROR MESSAGE
+================================ */
+
+.scanner-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #b42318;
+  background: #fff0ef;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* ==============================
+   AI ANALYSIS RESULTS
+================================ */
+
+.analysis-result {
+  margin-top: 30px;
+  padding: 25px;
+  background: #f0f7f1;
+  border-radius: 12px;
+  color: #183b2a;
+  text-align: left;
+}
+
+.analysis-result h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #16834a;
+  margin-bottom: 20px;
+}
+
+.prediction-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin: 22px 0 12px;
+}
+
+.prediction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px;
+  margin: 9px 0;
+  background: white;
+  border-radius: 8px;
+  color: #294b36;
+}
+
+.prediction-item strong {
+  color: #16834a;
+}
+
+.result-message {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.result-note {
+  display: block;
+  color: #718078;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* ==============================
+   MATERIAL SELECTION
+================================ */
+
+.material-selection {
+  margin-top: 25px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.material-selection h3 {
+  color: #183b2a;
+  margin-bottom: 15px;
+}
+
+.material-selection select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c8d8cc;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #183b2a;
+  background-color: #ffffff;
+  cursor: pointer;
+  outline: none;
+}
+
+.material-selection select:focus {
+  border-color: #16834a;
+  box-shadow: 0 0 0 2px rgba(22, 131, 74, 0.12);
+}
+
+.material-selection select option {
+  color: #183b2a;
+  background-color: #ffffff;
+}
+
+/* ==============================
+   RECOMMEND BUTTON
+================================ */
+
+.recommend-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #246b45;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.recommend-button:hover {
+  background: #174d31;
+}
+
+.recommend-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   RECOMMENDATION RESULTS
+================================ */
+
+.recommendation-result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #e8f5eb;
+  border-radius: 12px;
+}
+
+.recommendation-result h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #16834a;
+  margin-bottom: 18px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: white;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.recommendation-item span {
+  background: #16834a;
+  color: white;
+  min-width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.recommendation-item p {
+  color: #294b36;
+  line-height: 1.5;
+  margin: 2px 0;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 600px) {
+  .scanner-section {
+    padding: 60px 5%;
+  }
+
+  .scanner-heading h2 {
+    font-size: 27px;
+  }
+
+  .scanner-box {
+    padding: 18px;
+  }
+
+  .upload-area {
+    padding: 20px;
+  }
+
+  .analysis-result {
+    padding: 18px;
+  }
+}

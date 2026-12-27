@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+*.db
+
+# Frontend
+node_modules/
+dist/
+
+# Environment files
+.env.*
+!.env.example
+
+# Editor and system files
+.vscode/
+.DS_Store
