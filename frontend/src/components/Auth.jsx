@@ -1,10 +1,9 @@
-
 import './Auth.css'
 import { useState } from 'react'
 import axios from 'axios'
 import { User, Mail, Lock } from 'lucide-react'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 function Auth({ onLogin }) {
   const [isLogin, setIsLogin] = useState(true)
