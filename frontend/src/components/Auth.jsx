@@ -1,134 +1,118 @@
-import './Auth.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { User, Mail, Lock } from 'lucide-react'
+import {
+  Recycle,
+  Leaf,
+  PackageCheck,
+  TrendingUp
+} from 'lucide-react'
+import './ImpactDashboard.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
-function Auth({ onLogin }) {
-  const [isLogin, setIsLogin] = useState(true)
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [message, setMessage] = useState('')
-  const [loading, setLoading] = useState(false)
+function ImpactDashboard() {
+  const [stats, setStats] = useState({
+    reusedItems: 0,
+    completedExchanges: 0,
+    wasteDiverted: 0
+  })
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setMessage('')
-    setLoading(true)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-    try {
-      if (isLogin) {
-        const response = await axios.post(`${API_URL}/auth/login`, {
-          email,
-          password
-        })
+  useEffect(() => {
+    const fetchImpact = async () => {
+      try {
+        setLoading(true)
+        setError('')
 
-        sessionStorage.setItem(
-          'access_token',
-          response.data.access_token
+        const response = await axios.get(
+          `${API_URL}/impact/dashboard`
         )
 
-        setMessage('Login successful!')
-        onLogin?.(response.data)
-      } else {
-        await axios.post(`${API_URL}/auth/register`, {
-          name,
-          email,
-          password
+        const data = response.data
+
+        setStats({
+          reusedItems: data.total_completed_exchanges || 0,
+          completedExchanges: data.total_completed_exchanges || 0,
+          wasteDiverted: data.estimated_reused_kg || 0
         })
 
-        setMessage('Registration successful! Please log in.')
-        setIsLogin(true)
+      } catch (err) {
+        console.error('Impact dashboard error:', err)
+        setError('Unable to load impact statistics.')
+      } finally {
+        setLoading(false)
       }
-    } catch (error) {
-      setMessage(
-        error.response?.data?.detail ||
-        error.response?.data?.message ||
-        'Something went wrong. Please try again.'
-      )
-    } finally {
-      setLoading(false)
     }
-  }
+
+    fetchImpact()
+  }, [])
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>{isLogin ? 'Welcome Back!' : 'Create Account'}</h2>
+    <section className="impact-section" id="impact">
 
+      <div className="impact-heading">
+        <span>OUR ENVIRONMENTAL CONTRIBUTION</span>
+        <h2>Every Reuse Makes a Difference</h2>
         <p>
-          {isLogin
-            ? 'Login to your SecondLife AI account'
-            : 'Join the SecondLife AI community'}
-        </p>
-
-        <form onSubmit={handleSubmit}>
-          {!isLogin && (
-            <div className="auth-input">
-              <User size={18} />
-              <input
-                type="text"
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
-          )}
-
-          <div className="auth-input">
-            <Mail size={18} />
-            <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="auth-input">
-            <Lock size={18} />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          <button type="submit" disabled={loading}>
-            {loading
-              ? 'Please wait...'
-              : isLogin
-                ? 'Login'
-                : 'Register'}
-          </button>
-        </form>
-
-        {message && <p className="auth-message">{message}</p>}
-
-        <p className="auth-switch">
-          {isLogin
-            ? "Don't have an account?"
-            : 'Already have an account?'}
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsLogin(!isLogin)
-              setMessage('')
-            }}
-          >
-            {isLogin ? ' Register' : ' Login'}
-          </button>
+          Track the positive impact created through
+          successful reuse and exchanges.
         </p>
       </div>
-    </div>
+
+      {loading ? (
+        <p>Loading impact statistics...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <div className="impact-grid">
+
+          <div className="impact-card">
+            <div className="impact-icon">
+              <Recycle size={30} />
+            </div>
+            <h3>{stats.reusedItems}</h3>
+            <p>Items Reused</p>
+          </div>
+
+          <div className="impact-card">
+            <div className="impact-icon">
+              <PackageCheck size={30} />
+            </div>
+            <h3>{stats.completedExchanges}</h3>
+            <p>Completed Exchanges</p>
+          </div>
+
+          <div className="impact-card">
+            <div className="impact-icon">
+              <Leaf size={30} />
+            </div>
+            <h3>{stats.wasteDiverted} kg</h3>
+            <p>Estimated Waste Diverted</p>
+          </div>
+
+        </div>
+      )}
+
+      <div className="impact-message">
+        <TrendingUp size={25} />
+        <div>
+          <h3>Small Actions. Big Impact.</h3>
+          <p>
+            Reusing suitable items helps conserve resources
+            and supports a circular economy.
+          </p>
+        </div>
+      </div>
+
+      <p className="impact-disclaimer">
+        Impact statistics are calculated from completed
+        exchanges. Reused weight is estimated, not measured.
+      </p>
+
+    </section>
   )
 }
 
-export default Auth
+export default ImpactDashboard
