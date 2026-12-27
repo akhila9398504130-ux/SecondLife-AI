@@ -1,4 +1,3 @@
-
 from fastapi import (
     FastAPI, UploadFile, File, HTTPException,
     Depends
@@ -42,7 +41,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://secondlife-ai-frontend.onrender.com",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
