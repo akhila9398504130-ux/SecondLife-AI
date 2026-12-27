@@ -1,4 +1,3 @@
-
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -62,5 +61,5 @@ def decode_access_token(token: str):
 
         return user_id
 
-    except JWTError:
+    except InvalidTokenError:
         return None
