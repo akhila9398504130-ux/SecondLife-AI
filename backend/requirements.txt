@@ -8,3 +8,5 @@ numpy
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.7.1+cpu
 torchvision==0.22.1+cpu
+pwdlib[argon2]
+PyJWT
